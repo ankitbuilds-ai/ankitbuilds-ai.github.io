@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- SETUP: find and replace [YOUR_EMAIL], [LINKEDIN_URL] and [GITHUB_URL] before publishing. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>AI Automation | Ankit Chandravanshi</title>
+<meta name="description" content="Ankit Chandravanshi: B.Pharm student and AI Automation Specialist combining healthcare awareness, sales intuition and workflow automation.">
+<meta name="theme-color" content="#090d16">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111827'/%3E%3Ctext x='16' y='21' font-size='13' font-family='Arial' font-weight='700' text-anchor='middle' fill='%2322d3ee'%3EAC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #090d16;
+    --surface: #111827;
+    --glass: rgba(17, 24, 39, .66);
+    --line: rgba(148, 163, 184, .16);
+    --line-hover: rgba(34, 211, 238, .45);
+    --text: #e5e7eb;
+    --muted: #9ca8bb;
+    --cyan: #22d3ee;
+    --indigo: #818cf8;
+    --grad: linear-gradient(110deg, var(--cyan), var(--indigo));
+    --radius: 18px;
+    --head: "Plus Jakarta Sans", system-ui, sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+  body {
+    font-family: Inter, system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(600px circle at 12% 8%, rgba(34, 211, 238, .11), transparent 65%),
+      radial-gradient(700px circle at 90% 22%, rgba(129, 140, 248, .13), transparent 65%),
+      radial-gradient(800px circle at 50% 105%, rgba(99, 102, 241, .10), transparent 65%);
+  }
+  [hidden] { display: none !important; }
+  a { color: inherit; text-decoration: none; }
+  h1, h2, h3 { font-family: var(--head); line-height: 1.18; letter-spacing: -.025em; }
+  h3 { font-size: 1.15rem; }
+  :focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+
+  .wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
+  .skip { position: absolute; left: -999px; top: 10px; z-index: 100; background: var(--cyan); color: #04101a; padding: 8px 14px; border-radius: 8px; }
+  .skip:focus { left: 10px; }
+
+  /* Header */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(9, 13, 22, .78);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav { min-height: 68px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-family: var(--head); font-weight: 700; }
+  .brand .ai { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .brand .sep { width: 1px; height: 18px; background: var(--line); }
+  .nav-links { display: flex; gap: 4px; list-style: none; }
+  .nav-links a { display: block; padding: 8px 14px; border-radius: 10px; color: var(--muted); font-size: .92rem; transition: color .2s, background .2s; }
+  .nav-links a:hover, .nav-links a.active { color: var(--text); background: rgba(148, 163, 184, .1); }
+  .menu-btn { display: none; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 22px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--glass);
+    color: var(--text);
+    font: 600 .94rem Inter, system-ui, sans-serif;
+    cursor: pointer;
+    transition: transform .2s, border-color .2s, box-shadow .2s;
+  }
+  .btn:hover { transform: translateY(-2px); border-color: var(--line-hover); }
+  .btn.primary { background: var(--grad); border-color: transparent; color: #04101a; }
+  .btn.primary:hover { box-shadow: 0 10px 30px -10px rgba(34, 211, 238, .6); }
+
+  /* Hero */
+  .hero { padding: clamp(72px, 11vw, 132px) 0 56px; }
+  .eyebrow { color: var(--cyan); font-size: .78rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 14px; }
+  h1 { font-size: clamp(2.3rem, 6.4vw, 4.5rem); font-weight: 800; max-width: 15ch; }
+  h1 span { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { max-width: 660px; margin: 24px 0 32px; color: var(--muted); font-size: clamp(1rem, 2vw, 1.15rem); }
+  .lead strong { color: var(--text); font-weight: 600; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin-top: 64px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  .strip div { background: var(--surface); padding: 22px 24px; }
+  .strip b { display: block; font-family: var(--head); }
+  .strip small { color: var(--muted); font-size: .85rem; }
+
+  /* Sections */
+  section { padding: clamp(56px, 8vw, 96px) 0; }
+  .section-head { max-width: 640px; margin-bottom: 36px; }
+  h2 { font-size: clamp(1.7rem, 4vw, 2.4rem); }
+  .section-head p:last-child { color: var(--muted); margin-top: 12px; }
+  .panel {
+    background: var(--glass);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 28px;
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    transition: border-color .25s, translate .25s;
+  }
+  .panel:hover { border-color: var(--line-hover); }
+  .panel p, .panel li { color: var(--muted); font-size: .95rem; }
+
+  /* About */
+  .about { display: grid; grid-template-columns: 1.1fr .9fr; gap: 20px; }
+  .about p + p { margin-top: 14px; }
+  .about h3 { margin-bottom: 14px; }
+  .checks { list-style: none; display: grid; gap: 14px; }
+  .checks li { position: relative; padding-left: 24px; }
+  .checks li::before { content: "→"; position: absolute; left: 0; color: var(--cyan); }
+  .checks b { color: var(--text); }
+
+  /* Projects */
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+  .filters button { padding: 8px 17px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--muted); font: 500 .88rem Inter, system-ui, sans-serif; cursor: pointer; transition: color .2s, border-color .2s; }
+  .filters button:hover { color: var(--text); border-color: var(--line-hover); }
+  .filters button[aria-pressed="true"] { background: var(--grad); border-color: transparent; color: #04101a; font-weight: 600; }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; align-items: start; }
+  .card { display: flex; flex-direction: column; gap: 16px; }
+  .card:hover { translate: 0 -4px; }
+  .card-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .num { font: 700 .85rem var(--head); color: var(--indigo); }
+  .status { border: 1px solid var(--line); border-radius: 999px; padding: 3px 11px; color: var(--muted); font-size: .74rem; }
+  .flow { border-left: 2px solid var(--indigo); padding-left: 12px; font-size: .86rem !important; }
+  .tags { display: flex; flex-wrap: wrap; gap: 7px; list-style: none; }
+  .tags li { padding: 3px 10px; border: 1px solid rgba(34, 211, 238, .22); border-radius: 7px; background: rgba(34, 211, 238, .06); color: #a5f3fc; font-size: .76rem; }
+  details { border-top: 1px solid var(--line); padding-top: 14px; }
+  summary { display: flex; justify-content: space-between; cursor: pointer; font-weight: 600; font-size: .9rem; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--cyan); font-size: 1.2rem; line-height: 1; }
+  details[open] summary::after { content: "−"; }
+  details ul { margin: 12px 0 0 18px; display: grid; gap: 7px; }
+
+  /* Experience */
+  .timeline { list-style: none; border-left: 1px solid var(--line); margin-left: 6px; display: grid; gap: 20px; }
+  .timeline > li { position: relative; padding-left: 28px; }
+  .timeline > li::before { content: ""; position: absolute; left: -6px; top: 30px; width: 11px; height: 11px; border-radius: 50%; background: var(--grad); box-shadow: 0 0 14px var(--cyan); }
+  .timeline h3 { margin-bottom: 6px; }
+
+  /* Skills */
+  .matrix { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+  .matrix article { grid-column: span 2; }
+  .matrix article:nth-child(n+4) { grid-column: span 3; }
+  .matrix h3 { margin-bottom: 10px; }
+  .matrix .tags { margin-top: 18px; }
+
+  /* Contact */
+  .contact { text-align: center; padding: clamp(32px, 6vw, 64px) 22px; }
+  .contact > p { max-width: 540px; margin: 14px auto 28px; }
+  .email { display: inline-block; margin-bottom: 22px; padding: 10px 18px; border: 1px dashed var(--line-hover); border-radius: 10px; font-family: ui-monospace, monospace; overflow-wrap: anywhere; }
+  .contact .actions { justify-content: center; }
+  #copy-status { min-height: 1.6em; margin: 16px 0 0; color: var(--cyan); }
+
+  footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted); font-size: .83rem; }
+
+  .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s, transform .6s, translate .25s, border-color .25s; }
+  .js .reveal.visible { opacity: 1; transform: none; }
+
+  @media (max-width: 900px) {
+    .about, .grid { grid-template-columns: 1fr; }
+    .matrix article, .matrix article:nth-child(n+4) { grid-column: span 3; }
+    .matrix article:last-child { grid-column: span 6; }
+  }
+  @media (max-width: 760px) {
+    .js .menu-btn { display: block; background: transparent; border: 1px solid var(--line); border-radius: 10px; color: var(--text); padding: 7px 13px; cursor: pointer; }
+    .nav-links { width: 100%; flex-wrap: wrap; padding-bottom: 10px; }
+    .js .nav-links { display: none; flex-direction: column; }
+    .js .nav-links.open { display: flex; }
+    .strip { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .matrix { grid-template-columns: 1fr; }
+    .matrix article, .matrix article:nth-child(n+4), .matrix article:last-child { grid-column: auto; }
+    .panel { padding: 22px; }
+    .actions .btn { width: 100%; }
+  }
+  @media (max-width: 400px) { .surname { display: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; }
+    .js .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="#top">
+      <span class="ai">AI Automation</span>
+      <span class="sep" aria-hidden="true"></span>
+      <span>Ankit<span class="surname"> Chandravanshi</span></span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <ul class="nav-links" id="menu">
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+  <div class="hero wrap" id="top">
+    <p class="eyebrow">Ankit Chandravanshi · AI Automation Specialist</p>
+    <h1>Turning real-world friction into <span>revenue-focused AI systems.</span></h1>
+    <p class="lead">I'm a fast-adapting problem solver combining <strong>healthcare domain awareness</strong> from my B.Pharm studies, <strong>real-world sales intuition</strong> and <strong>AI automation</strong> to design workflows that capture leads, save time and keep people in the loop.</p>
+    <div class="actions">
+      <a class="btn primary" href="#projects">Explore Systems</a>
+      <a class="btn" href="mailto:[YOUR_EMAIL]">Get in Touch</a>
+    </div>
+    <div class="strip">
+      <div><b>B.Pharm + AI</b><small>Healthcare context meets automation</small></div>
+      <div><b>Sales-Driven Workflows</b><small>Designed around objections and follow-through</small></div>
+      <div><b>Fast Skill Adoption</b><small>Learn, prototype, test, refine</small></div>
+    </div>
+  </div>
+
+  <section id="about" class="wrap" aria-labelledby="about-title">
+    <div class="section-head">
+      <p class="eyebrow">About</p>
+      <h2 id="about-title">Pharmacy student. Sales-minded builder.</h2>
+    </div>
+    <div class="about">
+      <div class="panel reveal">
+        <h3>Ankit Chandravanshi</h3>
+        <p>I am currently a B.Pharm (Bachelor of Pharmacy) student with hands-on exposure to sales and AI automation.</p>
+        <p>Sales taught me to listen for the real problem behind an objection. Pharmacy studies keep me aware that healthcare communication needs care, accuracy and clear limits. Automation is how I turn both into working systems.</p>
+        <p>My approach: map the messy process, find where people or revenue drop off, build a small prototype, and give every uncertain case a route to a human.</p>
+      </div>
+      <div class="panel reveal">
+        <h3>Core strengths</h3>
+        <ul class="checks">
+          <li><b>Fast learner.</b> I pick up new tools quickly and apply them to a real use case.</li>
+          <li><b>Practical problem solver.</b> I start with the bottleneck, then choose the tool.</li>
+          <li><b>Translator.</b> I turn messy business needs and customer objections into automated workflows.</li>
+          <li><b>Empathetic communicator.</b> I write and design for patients and clients with care.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="wrap" aria-labelledby="projects-title">
+    <div class="section-head">
+      <p class="eyebrow">Flagship builds</p>
+      <h2 id="projects-title">Systems showcase</h2>
+      <p>Case-study architectures showing how I approach operations and growth problems. Outcomes described are design goals, not guaranteed results.</p>
+    </div>
+
+    <div class="filters" role="group" aria-label="Filter projects">
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" data-filter="healthcare" aria-pressed="false">Healthcare</button>
+      <button type="button" data-filter="booking" aria-pressed="false">Booking</button>
+      <button type="button" data-filter="realestate" aria-pressed="false">Real Estate</button>
+      <button type="button" data-filter="rag" aria-pressed="false">RAG</button>
+    </div>
+
+    <div class="grid">
+      <article class="panel card reveal" data-category="healthcare">
+        <div class="card-top"><span class="num">01</span><span class="status">Case-study architecture</span></div>
+        <h3>Hospital AI Automation &amp; Patient Operations Suite</h3>
+        <p>Built to reduce front-desk friction: routes enquiries, prepares intake summaries, handles follow-ups and escalates sensitive cases to staff.</p>
+        <p class="flow">Patient enquiry → Intake → Triage routing → Staff review → Follow-up</p>
+        <ul class="tags" aria-label="Architecture tags"><li>Triage routing</li><li>Intake summaries</li><li>Document extraction</li><li>Escalation flows</li></ul>
+        <details>
+          <summary>Architecture notes</summary>
+          <ul>
+            <li>Red-flag rules run before any AI step and alert a human at once.</li>
+            <li>Routing supports staff decisions; it does not diagnose or prescribe.</li>
+            <li>Extracted document fields are verified by staff before use.</li>
+            <li>Production use needs consent, access controls, audit logs and legal review.</li>
+          </ul>
+        </details>
+      </article>
+
+      <article class="panel card reveal" data-category="booking">
+        <div class="card-top"><span class="num">02</span><span class="status">Flagship build</span></div>
+        <h3>Intelligent Appointment Booking System</h3>
+        <p>Conversational scheduling that aims to make booking effortless and recover missed appointments before the opportunity goes cold.</p>
+        <p class="flow">Chat request → Availability check → Confirmation → Reminder → Recovery / CRM</p>
+        <ul class="tags" aria-label="Architecture tags"><li>Calendar sync</li><li>Reminders</li><li>No-show recovery</li><li>CRM handoff</li></ul>
+        <details>
+          <summary>Architecture notes</summary>
+          <ul>
+            <li>The calendar is the source of truth; slots are rechecked before confirmation.</li>
+            <li>Unique booking IDs prevent duplicates when a request is retried.</li>
+            <li>Reminders respect consent and opt-out preferences.</li>
+            <li>Unclear or urgent requests go to a person with the chat context.</li>
+          </ul>
+        </details>
+      </article>
+
+      <article class="panel card reveal" data-category="realestate">
+        <div class="card-top"><span class="num">03</span><span class="status">Flagship build</span></div>
+        <h3>Real Estate AI Growth &amp; Lead Engine</h3>
+        <p>A sales-conversion workflow that matches buyers to properties, qualifies intent and keeps follow-up consistent.</p>
+        <p class="flow">Inquiry → Qualification → Property match → Lead priority → Follow-up</p>
+        <ul class="tags" aria-label="Architecture tags"><li>Property matching</li><li>Buyer qualification</li><li>Inquiry capture</li><li>Follow-up sequences</li></ul>
+        <details>
+          <summary>Architecture notes</summary>
+          <ul>
+            <li>Hard filters (budget, location, size) apply before AI ranking.</li>
+            <li>Lead priority uses stated intent and timeline, not personal traits.</li>
+            <li>Price and availability come from listing data, never model guesses.</li>
+            <li>Sequences stop when a buyer replies, books or opts out.</li>
+          </ul>
+        </details>
+      </article>
+
+      <article class="panel card reveal" data-category="rag">
+        <div class="card-top"><span class="num">04</span><span class="status">Production-oriented design</span></div>
+        <h3>Production RAG Chatbot &amp; Knowledge Engine</h3>
+        <p>Answers grounded in approved documents, with citations and a clear fallback when the evidence is not strong enough.</p>
+        <p class="flow">Documents → Semantic chunks → Retrieval → Cited answer → Human fallback</p>
+        <ul class="tags" aria-label="Architecture tags"><li>Semantic chunking</li><li>Citations</li><li>Guardrails</li><li>Human fallback</li></ul>
+        <details>
+          <summary>Architecture notes</summary>
+          <ul>
+            <li>Chunks keep source, section and version metadata.</li>
+            <li>Weak retrieval triggers a handoff instead of a guess.</li>
+            <li>Guardrails reduce hallucinations but cannot eliminate them.</li>
+            <li>A test question set checks retrieval and citation accuracy after changes.</li>
+          </ul>
+        </details>
+      </article>
+    </div>
+  </section>
+
+  <section id="experience" class="wrap" aria-labelledby="experience-title">
+    <div class="section-head">
+      <p class="eyebrow">Experience</p>
+      <h2 id="experience-title">Learning trajectory</h2>
+      <p>Three strands that shape how I build.</p>
+    </div>
+    <ol class="timeline">
+      <li class="panel reveal"><h3>Healthcare foundation · B.Pharm (ongoing)</h3><p>Developing domain awareness, respect for safety and the habit of communicating carefully.</p></li>
+      <li class="panel reveal"><h3>Sales exposure · Hands-on</h3><p>Practising discovery, objection handling and follow-up, the points where workflows win or lose customers.</p></li>
+      <li class="panel reveal"><h3>AI automation · Building and iterating</h3><p>Designing flagship systems across patient operations, booking, lead generation and document-grounded chat.</p></li>
+    </ol>
+  </section>
+
+  <section id="skills" class="wrap" aria-labelledby="skills-title">
+    <div class="section-head">
+      <p class="eyebrow">Capabilities</p>
+      <h2 id="skills-title">Skills &amp; strengths matrix</h2>
+    </div>
+    <div class="matrix">
+      <article class="panel reveal"><h3>AI Workflows</h3><p>Connecting triggers, decisions and handoffs into reliable processes.</p><ul class="tags"><li>Process mapping</li><li>Integrations</li><li>Escalations</li></ul></article>
+      <article class="panel reveal"><h3>RAG &amp; Prompt Systems</h3><p>Structuring instructions and knowledge for grounded answers.</p><ul class="tags"><li>Chunking</li><li>Citations</li><li>Guardrails</li></ul></article>
+      <article class="panel reveal"><h3>Sales &amp; Client Discovery</h3><p>Finding the real need and designing the next best action.</p><ul class="tags"><li>Qualification</li><li>Objections</li><li>Follow-up</li></ul></article>
+      <article class="panel reveal"><h3>Healthcare Context</h3><p>Applying pharmacy-student awareness to patient-facing flows.</p><ul class="tags"><li>Empathy</li><li>Safety limits</li><li>Human review</li></ul></article>
+      <article class="panel reveal"><h3>Fast Prototyping</h3><p>Turning an idea into a testable version, then improving it with feedback.</p><ul class="tags"><li>MVPs</li><li>Testing</li><li>Iteration</li></ul></article>
+    </div>
+  </section>
+
+  <section id="contact" class="wrap" aria-labelledby="contact-title">
+    <div class="panel contact reveal">
+      <p class="eyebrow">Contact</p>
+      <h2 id="contact-title">Have a messy workflow? Let's map it.</h2>
+      <p>Open to conversations about automation projects, internships and collaborations.</p>
+      <span class="email" id="email">[YOUR_EMAIL]</span>
+      <div class="actions">
+        <button class="btn primary" id="copy-btn" type="button">Copy email</button>
+        <a class="btn" href="[LINKEDIN_URL]" target="_blank" rel="noopener noreferrer">LinkedIn ↗️</a>
+        <a class="btn" href="[GITHUB_URL]" target="_blank" rel="noopener noreferrer">GitHub ↗️</a>
+      </div>
+      <p id="copy-status" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© <span id="year">2026</span> Ankit Chandravanshi · AI Automation. Project descriptions are illustrative and are not medical, legal or performance guarantees.</div>
+</footer>
+
+<script>
+(() => {
+  "use strict";
+  const $ = (s) => document.querySelector(s);
+  const $$ = (s) => document.querySelectorAll(s);
+
+  $("#year").textContent = new Date().getFullYear();
+
+  // Mobile menu
+  const menuBtn = $(".menu-btn");
+  const menu = $("#menu");
+  const setMenu = (open) => {
+    menu.classList.toggle("open", open);
+    menuBtn.setAttribute("aria-expanded", String(open));
+  };
+  menuBtn.addEventListener("click", () => setMenu(!menu.classList.contains("open")));
+  menu.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
+
+  // Project filters
+  const filterButtons = $$("[data-filter]");
+  filterButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const filter = button.dataset.filter;
+      filterButtons.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+      $$("[data-category]").forEach((card) => {
+        card.hidden = filter !== "all" && card.dataset.category !== filter;
+        if (!card.hidden) card.classList.add("visible");
+      });
+    });
+  });
+
+  // Copy email, with a fallback for non-secure contexts
+  $("#copy-btn").addEventListener("click", async () => {
+    const emailEl = $("#email");
+    const status = $("#copy-status");
+    const email = emailEl.textContent.trim();
+    if (!email.includes("@")) {
+      status.textContent = "Email address has not been added yet.";
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(email);
+      status.textContent = "Email copied.";
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(emailEl);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      status.textContent = "Email selected. Copy it from your device menu.";
+    }
+  });
+
+  // Scroll reveal and active nav link
+  if ("IntersectionObserver" in window) {
+    document.documentElement.classList.add("js");
+
+    const revealer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("visible");
+        revealer.unobserve(entry.target);
+      });
+    }, { threshold: 0.08 });
+    $$(".reveal").forEach((el) => revealer.observe(el));
+
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        const link = $('.nav-links a[href="#' + entry.target.id + '"]');
+        if (link) link.classList.toggle("active", entry.isIntersecting);
+      });
+    }, { rootMargin: "-35% 0px -60% 0px" });
+    $$("section[id]").forEach((section) => spy.observe(section));
+  }
+})();
+</script>
+</body>
+</html>
